@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>时间戳转换器</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:380px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0d1117;color:#c9d1d9;padding:16px}
+h1{font-size:16px;color:#58a6ff;margin-bottom:4px}
+.subtitle{color:#8b949e;font-size:11px;margin-bottom:12px}
+textarea{width:100%;height:60px;background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#c9d1d9;padding:10px;font-size:13px;font-family:monospace;resize:vertical;outline:none}
+textarea:focus{border-color:#58a6ff;box-shadow:0 0 0 3px rgba(88,166,255,.15)}
+.hint{color:#58a6ff;font-size:11px;margin-top:4px;min-height:18px}
+.result{margin-top:12px}
+.result-row{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #21262d;font-size:12px}
+.result-row:last-child{border-bottom:none}
+.result-label{color:#8b949e;font-size:11px;min-width:72px;flex-shrink:0}
+.result-value{font-family:monospace;color:#f0f6fc;flex:1;word-break:break-all;font-size:12px}
+.btn{background:#21262d;border:1px solid #30363d;color:#c9d1d9;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:11px;transition:.2s;white-space:nowrap}
+.btn:hover{background:#30363d;border-color:#58a6ff}
+.actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.copied{color:#2ea043;font-size:11px;margin-left:4px}
+footer{text-align:center;color:#484f58;font-size:10px;margin-top:12px}
+</style>
+</head>
+<body>
+<h1>⏱ 时间戳转换器</h1>
+<p class="subtitle">粘贴时间戳或日期 → 自动识别并转换</p>
+<textarea id="input" placeholder="1711234567&#10;1711234567000&#10;2024-03-24 12:00:00"></textarea>
+<div id="hint" class="hint"></div>
+<div id="result" class="result"></div>
+<div class="actions">
+  <button class="btn" id="pasteBtn">粘贴并转换</button>
+  <button class="btn" id="nowBtn">当前时间</button>
+  <button class="btn" id="copyBtn" style="display:none">复制本地时间</button>
+</div>
+<footer>右键菜单: 选中时间戳文本 → 右键 → ⏱ 转换时间戳</footer>
+<script src="popup.js"></script>
+</body>
+</html>
