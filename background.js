@@ -40,9 +40,12 @@ function detectAndParse(input) {
 
   if (/^\d+$/.test(s)) {
     const n = parseInt(s, 10);
-    if (n > 1e14) return { type: 'ns', date: new Date(n / 1e6) };
-    if (n > 1e11) return { type: 'ms', date: new Date(n) };
-    return { type: 's', date: new Date(n * 1000) };
+    let date, type;
+    if (n > 1e14) { date = new Date(n / 1e6); type = 'ns'; }
+    else if (n > 1e11) { date = new Date(n); type = 'ms'; }
+    else { date = new Date(n * 1000); type = 's'; }
+    if (date.getFullYear() < 2000 || date.getFullYear() > 2100) return null;
+    return { type, date };
   }
 
   const d = new Date(s);
@@ -51,8 +54,10 @@ function detectAndParse(input) {
   const numMatch = s.match(/(\d{10,13})/);
   if (numMatch) {
     const n = parseInt(numMatch[1], 10);
-    if (n > 1e11) return { type: 'ms', date: new Date(n) };
-    return { type: 's', date: new Date(n * 1000) };
+    let date2, type2;
+    if (n > 1e11) { date2 = new Date(n); type2 = 'ms'; }
+    else { date2 = new Date(n * 1000); type2 = 's'; }
+    if (date2.getFullYear() >= 2000 && date2.getFullYear() <= 2100) return { type: type2, date: date2 };
   }
 
   return null;

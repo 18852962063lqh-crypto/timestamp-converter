@@ -44,9 +44,13 @@ function detectAndParse(input) {
   if (!s) return null;
   if (/^\d+$/.test(s)) {
     const n = parseInt(s, 10);
-    if (n > 1e14) return { type: 'ns', date: new Date(n / 1e6) };
-    if (n > 1e11) return { type: 'ms', date: new Date(n) };
-    return { type: 's', date: new Date(n * 1000) };
+    let date = null, type = '';
+    if (n > 1e14) { date = new Date(n / 1e6); type = 'ns'; }
+    else if (n > 1e11) { date = new Date(n); type = 'ms'; }
+    else { date = new Date(n * 1000); type = 's'; }
+    // Only accept dates between 2000-2100
+    if (date.getFullYear() < 2000 || date.getFullYear() > 2100) return null;
+    return { type, date };
   }
   const d = new Date(s);
   if (!isNaN(d.getTime())) return { type: 'date', date: d };
